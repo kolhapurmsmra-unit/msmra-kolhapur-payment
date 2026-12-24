@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9b1724">
+<title>MSMRA Kolhapur | Membership Payment</title>
+<style>
+:root { --red:#a71930; --dark:#172b3a; --muted:#5d6872; --pale:#fff5f5; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; background:#f3f5f7; color:var(--dark); }
+.page { width:min(100% - 28px,680px); margin:24px auto; }
+.header { text-align:center; padding:22px 16px 18px; }
+.logo-mark { width:76px; height:76px; margin:0 auto 10px; border-radius:50%; background:var(--pale); display:grid; place-items:center; color:var(--red); font-weight:800; font-size:20px; border:2px solid #f0cbd1; }
+.header h1 { margin:8px 0 4px; font-size:clamp(22px,5vw,30px); color:var(--red); }
+.header p { margin:0; color:var(--muted); font-size:15px; }
+.card { background:white; border-radius:18px; padding:24px 20px; box-shadow:0 8px 28px rgba(20,35,50,.09); text-align:center; }
+.fee-label { color:var(--muted); font-size:15px; margin:0 0 5px; }
+.amount { font-size:clamp(38px,10vw,52px); line-height:1.1; font-weight:800; color:var(--red); margin:0 0 20px; }
+.qr-title { font-size:21px; margin:10px 0 14px; }
+.qr { display:block; width:min(100%,310px); height:auto; margin:0 auto 18px; border:8px solid white; }
+.upi { background:#f6f7f8; border:1px solid #e1e5e8; border-radius:10px; padding:12px; margin:14px 0 18px; overflow-wrap:anywhere; }
+.upi small { display:block; color:var(--muted); margin-bottom:5px; }
+.upi strong { font-size:17px; }
+.pay { display:block; width:100%; padding:16px 18px; border-radius:12px; background:var(--red); color:white; text-decoration:none; font-weight:800; font-size:18px; box-shadow:0 4px 12px rgba(167,25,48,.2); }
+.pay:active { transform:scale(.99); }
+.note { margin:13px 0 0; color:var(--muted); font-size:13px; line-height:1.5; }
+.steps { margin-top:18px; text-align:left; background:#fff9ed; border:1px solid #f2dfb7; border-radius:12px; padding:16px; }
+.steps h3 { margin:0 0 9px; font-size:17px; }
+.steps ol { margin:0; padding-left:21px; line-height:1.65; }
+.footer { text-align:center; color:var(--muted); font-size:12px; padding:18px 8px 28px; line-height:1.5; }
+@media (min-width:600px) { .card { padding:30px; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="header">
+    <div class="logo-mark" aria-label="MSMRA">MSMRA</div>
+    <h1>MSMRA KOLHAPUR UNIT</h1>
+    <p>Membership Registration Payment</p>
+  </header>
+  <section class="card" aria-labelledby="payment-title">
+    <p class="fee-label">Membership Fee</p>
+    <p class="amount">₹700</p>
+    <h2 class="qr-title" id="payment-title">Scan QR Code to Pay</h2>
+    <img class="qr" src="data:image/png;base64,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" alt="UPI QR code for MSMRA membership payment of Rs. 700">
+    <div class="upi"><small>UPI ID</small><strong>9561922398@YBL</strong></div>
+    <a class="pay" href="upi://pay?pa=9561922398%40YBL&pn=MSMRA%20Kolhapur&am=700.00&cu=INR&tn=MSMRA%20Membership%20Payment">PAY ₹700 NOW</a>
+    <p class="note">Tap the button on your mobile phone to open a supported UPI app. Please verify the payee and amount before approving payment.</p>
+    <div class="steps">
+      <h3>After completing payment</h3>
+      <ol>
+        <li>Save or take a screenshot of the successful payment receipt.</li>
+        <li>Return to the MSMRA membership registration Google Form.</li>
+        <li>Complete your details and upload the payment screenshot as proof.</li>
+        <li>Submit the form.</li>
+      </ol>
+    </div>
+  </section>
+  <footer class="footer">Maharashtra State Medical Representatives Association<br>Kolhapur Unit</footer>
+</main>
+</body>
+</html>
